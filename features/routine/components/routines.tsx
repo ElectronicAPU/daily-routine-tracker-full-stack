@@ -3,7 +3,10 @@
 import { useState } from "react";
 import { SLOTS, TRACKS, type Slot } from "../constants";
 import { SAMPLE_ROUTINES } from "../data";
+import type { Routine } from "../types";
+import AddRoutineModal from "./add-routine-modal";
 import ProgressPanel from "./progress-panel";
+import RoutineActions from "./routine-actions";
 import TrackTabs from "./track-tabs";
 import WeekTable from "./week-table";
 
@@ -35,9 +38,19 @@ export default function Routines() {
     );
   }
 
+  // Add a day from the form, then show its tab
+  function addRoutine(routine: Routine) {
+    setRoutines((prev) => [...prev, routine].sort((a, b) => a.dayNumber - b.dayNumber));
+    setActiveTrack(routine.track);
+  }
+
   return (
     <>
-      <TrackTabs activeTrack={activeTrack} onChange={setActiveTrack} />
+      <TrackTabs activeTrack={activeTrack} onChange={setActiveTrack}>
+        <RoutineActions />
+      </TrackTabs>
+
+      <AddRoutineModal routines={routines} onAdd={addRoutine} />
 
       {/* Tables on the left, date + progress on the right (on top below xl) */}
       <div className="mx-auto grid max-w-[1600px] gap-8 px-5 py-10 xl:grid-cols-[minmax(0,1fr)_280px]">
