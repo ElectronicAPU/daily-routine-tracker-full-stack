@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* next-themes adds `light`, `dark` or `dim` to <html>.
+   `dim` is a dark theme too, so `dark:` utilities apply to both. */
+@custom-variant dark (&:is(.dark *, .dim *));
+@custom-variant dim (&:is(.dim *));
 
 @theme inline {
+  /* Fonts come from next/font in app/layout.tsx */
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-text: var(--accent-text);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  /* Old name kept so theme-toggle and modal-layout still work */
+  --color-brand-secondary: var(--accent);
+
+  /* Near-square corners everywhere */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------- Light (cream) ---------- */
+:root {
+  --background: #fbf8f3;        /* page */
+  --foreground: #15130f;        /* main text */
+  --card: #ffffff;              /* panels */
+  --muted: #f3eee6;             /* soft fills */
+  --muted-foreground: #6f6658;  /* secondary text */
+  --primary: #15130f;           /* buttons */
+  --primary-foreground: #fbf8f3;
+  --accent: #e8793a;            /* orange: dots, bars, ticked boxes */
+  --accent-foreground: #1a0f06; /* text on orange */
+  --accent-text: #a94c14;       /* orange as text, readable on cream */
+  --border: #e6dfd3;
+  --ring: #e8793a;
+  --glow: rgb(240 138 75 / 0.22); /* sand glow behind the hero */
+}
+
+/* ---------- Dark (warm black) ---------- */
+.dark {
+  color-scheme: dark;
+  --background: #0d0c0b;
+  --foreground: #f4efe7;
+  --card: #161412;
+  --muted: #1c1a17;
+  --muted-foreground: #a39b8f;
+  --primary: #f6efe4;           /* cream button */
+  --primary-foreground: #15130f;
+  --accent: #f08a4b;
+  --accent-foreground: #1a0f06;
+  --accent-text: #f4a06b;
+  --border: #2a2724;
+  --ring: #f08a4b;
+  --glow: rgb(240 138 75 / 0.16);
+}
+
+/* ---------- Dim (warm brown) ---------- */
+.dim {
+  color-scheme: dark;
+  --background: #1b1714;
+  --foreground: #f6efe4;
+  --card: #231e1a;
+  --muted: #2a241f;
+  --muted-foreground: #b3a796;
+  --primary: #f6efe4;
+  --primary-foreground: #15130f;
+  --accent: #f29a5c;
+  --accent-foreground: #1a0f06;
+  --accent-text: #f6ad78;
+  --border: #3a322b;
+  --ring: #f29a5c;
+  --glow: rgb(242 154 92 / 0.18);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button,
+  label,
+  [role="button"] {
+    cursor: pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- Utilities ---------- */
+
+/* Small uppercase mono label, e.g. "8:20 AM ENGLISH" */
+@utility mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Large light serif heading. Size it with text-* as usual */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 350;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+/* Warm sand glow at the bottom of a section */
+@utility sand-glow {
+  background-image: radial-gradient(ellipse 70% 55% at 50% 115%, var(--glow), transparent 70%);
+}
+
+/* Scrollable row with the scrollbar hidden */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
